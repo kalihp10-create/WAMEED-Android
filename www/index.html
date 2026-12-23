@@ -1,0 +1,914 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#080b19">
+<meta name="description" content="WAMEED - رحلة ألغاز ومغامرة لاستعادة الضوء.">
+<title>WAMEED - وميض</title>
+
+<style>
+:root {
+  --bg: #080b19;
+  --panel: #11172d;
+  --blue: #27d7ff;
+  --purple: #9864ff;
+  --pink: #e45cff;
+  --text: #f5f5ff;
+  --muted: #929bb8;
+  --border: rgba(135,155,255,.15);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(75,65,180,.20), transparent 38%),
+    radial-gradient(ellipse at 85% 75%, rgba(0,180,255,.12), transparent 40%),
+    var(--bg);
+  color: var(--text);
+  font-family: system-ui, Tahoma, Arial, sans-serif;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.app {
+  width: 100%;
+  max-width: 540px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 18px 17px 30px;
+  overflow: hidden;
+  position: relative;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.logo {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  color: white;
+  font-size: 27px;
+  background: linear-gradient(135deg, #22d9ff, #8c52ff);
+  box-shadow: 0 0 25px #655bff55;
+}
+
+.brand strong {
+  display: block;
+  font-size: 21px;
+  letter-spacing: 3px;
+}
+
+.brand small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.hud {
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  background: #151a31;
+  border-radius: 20px;
+  color: #ffe18b;
+  font-weight: 800;
+}
+
+.screen {
+  display: none;
+  animation: appear .35s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* الرئيسية */
+
+.hero {
+  text-align: center;
+  padding-top: 22px;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 7px 15px;
+  color: var(--blue);
+  font-size: 11px;
+  border: 1px solid #27d7ff44;
+  background: #27d7ff0b;
+  border-radius: 30px;
+  letter-spacing: 1px;
+}
+
+.orb {
+  width: 190px;
+  height: 190px;
+  margin: 30px auto;
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-radius: 50%;
+  font-size: 83px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 35% 30%, #fff 0 3%, #80eeff 9%, #476dff 28%, #392084 52%, #11172d 73%);
+  box-shadow:
+    0 0 30px #23d8ff66,
+    0 0 70px #7651ff66,
+    inset 0 0 25px #ffffff55;
+  animation: float 4s ease-in-out infinite;
+}
+
+.orb::before,
+.orb::after {
+  content: "";
+  position: absolute;
+  inset: -15px;
+  border: 2px solid #42dfff77;
+  border-radius: 50%;
+  transform: rotateX(65deg) rotate(-20deg);
+}
+
+.orb::after {
+  inset: -25px;
+  border-color: #b767ff66;
+  transform: rotateX(65deg) rotate(50deg);
+}
+
+@keyframes float {
+  50% {transform: translateY(-10px) scale(1.04);}
+}
+
+.hero h1 {
+  font-size: clamp(27px, 8vw, 38px);
+  margin: 10px 0;
+  line-height: 1.4;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--blue);
+  text-shadow: 0 0 20px #28cfff77;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+  max-width: 330px;
+  margin: 12px auto 25px;
+}
+
+.primary, .secondary {
+  width: 100%;
+  min-height: 57px;
+  border-radius: 17px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  transition: .2s;
+}
+
+.primary {
+  color: #07111e;
+  border: none;
+  background: linear-gradient(110deg, #31e3ff, #9472ff);
+  box-shadow: 0 8px 25px #586bff44;
+}
+
+.secondary {
+  color: white;
+  background: #151a31;
+  border: 1px solid var(--border);
+}
+
+.primary:active, .secondary:active, .tool:active {
+  transform: scale(.97);
+}
+
+.stats {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.stat {
+  flex: 1;
+  padding: 14px 5px;
+  border-radius: 15px;
+  background: #11182c;
+  border: 1px solid var(--border);
+}
+
+.stat strong {
+  display: block;
+  font-size: 19px;
+  color: var(--blue);
+}
+
+.stat small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.worlds {
+  margin-top: 18px;
+  display: grid;
+  gap: 9px;
+}
+
+.world {
+  padding: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #131a30;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  color: white;
+  text-align: right;
+}
+
+.world:disabled {
+  opacity: .4;
+}
+
+.world span:last-child {
+  color: var(--blue);
+}
+
+/* شاشة اللعب */
+
+.gamehead {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 12px 0 18px;
+}
+
+.iconbutton {
+  width: 45px;
+  height: 45px;
+  border-radius: 14px;
+  color: white;
+  font-size: 21px;
+  background: #171d35;
+  border: 1px solid var(--border);
+}
+
+.gamehead small {
+  color: var(--muted);
+}
+
+.gamehead h2 {
+  margin: 2px 0;
+  font-size: 19px;
+}
+
+.level-chip {
+  margin-right: auto;
+  padding: 8px 11px;
+  border-radius: 20px;
+  color: var(--blue);
+  background: #27d7ff12;
+  border: 1px solid #27d7ff44;
+  font-size: 12px;
+}
+
+.mission {
+  padding: 14px;
+  background: linear-gradient(110deg, #172443, #211b43);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  color: #d9e2ff;
+  font-size: 13px;
+  line-height: 1.9;
+  margin-bottom: 21px;
+}
+
+.board-wrap {
+  border: 1px solid #8d8fff44;
+  background: linear-gradient(145deg, #141c36, #0b1021);
+  border-radius: 21px;
+  padding: 14px;
+  box-shadow: 0 0 35px #6950ff18;
+}
+
+.board-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 12px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  direction: ltr;
+}
+
+.tile {
+  aspect-ratio: 1;
+  border-radius: 9px;
+  border: 1px solid #40527b44;
+  background:
+    linear-gradient(145deg, #1d2947, #11182d);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--blue);
+}
+
+.tile small {
+  font-size: 8px;
+  color: #9ba9ce;
+}
+
+.tile.beam {
+  background: linear-gradient(145deg, #12435d, #1c2650);
+  box-shadow: inset 0 0 15px #29d9ff55;
+  border-color: #36dfff88;
+}
+
+.tile.beam::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 3px;
+  background: #61e8ff;
+  box-shadow: 0 0 9px #4ceaff;
+}
+
+.tile .symbol {
+  font-size: 25px;
+  z-index: 1;
+  text-shadow: 0 0 12px currentColor;
+}
+
+.tile.mirror {
+  border: 1px solid #a17cff;
+  background: #3a276c88;
+  box-shadow: inset 0 0 15px #a05aff33;
+}
+
+.tile .mirror-symbol {
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1;
+  color: #d7b7ff;
+  text-shadow: 0 0 12px #b16aff;
+}
+
+.tile.emitter {
+  background: #123d60;
+  border-color: var(--blue);
+}
+
+.tile.target {
+  background: #393066;
+  border-color: #c58aff;
+}
+
+.board-caption {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 13px;
+}
+
+.tools {
+  display: flex;
+  gap: 10px;
+  margin: 17px 0;
+}
+
+.tool {
+  flex: 1;
+  min-height: 50px;
+  border-radius: 14px;
+  color: white;
+  background: #171d35;
+  border: 1px solid var(--border);
+}
+
+.tool small {
+  display: block;
+  color: #ffda8a;
+  font-size: 10px;
+}
+
+.winbox {
+  text-align: center;
+  padding: 21px;
+  background: linear-gradient(145deg, #142d45, #272052);
+  border: 1px solid #40e5ff66;
+  border-radius: 19px;
+  box-shadow: 0 0 30px #27d7ff22;
+  animation: appear .4s ease;
+}
+
+.winbox h3 {
+  color: var(--blue);
+  font-size: 23px;
+  margin: 5px;
+}
+
+.winbox p {
+  color: #d9d8f7;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  color: #66718f;
+  font-size: 10px;
+  margin-top: 30px;
+  padding: 15px;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="brand">
+    <div class="logo">✦</div>
+    <div>
+      <strong>WAMEED</strong>
+      <small>رحلة لاستعادة النور</small>
+    </div>
+  </div>
+  <div class="hud">💎 <span id="crystals">120</span></div>
+</header>
+
+<main>
+
+<section id="home" class="screen active">
+  <div class="hero">
+    <span class="eyebrow">مغامرة • ألغاز • اكتشاف</span>
+
+    <div class="orb">✦</div>
+
+    <h1>أعد <em>الضوء</em> إلى العالم</h1>
+
+    <p>
+      وجّه شعاع الطاقة عبر المرايا والبوابات،
+      واكشف أسرار العوالم المنسية.
+    </p>
+
+    <button class="primary" id="startBtn">
+      ابدأ المغامرة ←
+    </button>
+
+    <button class="secondary" id="worldBtn">
+      خريطة العوالم
+    </button>
+
+    <div id="worlds" class="worlds" hidden></div>
+
+    <div class="stats">
+      <div class="stat">
+        <strong id="levelStat">1 / 3</strong>
+        <small>المستوى المفتوح</small>
+      </div>
+      <div class="stat">
+        <strong id="starStat">0</strong>
+        <small>النجوم المكتسبة</small>
+      </div>
+      <div class="stat">
+        <strong>3</strong>
+        <small>عوالم أولية</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="game" class="screen">
+  <div class="gamehead">
+    <button class="iconbutton" id="backBtn">⌂</button>
+    <div>
+      <small>العالم الأول • مدينة النور</small>
+      <h2 id="levelTitle">الممر الأول</h2>
+    </div>
+    <span class="level-chip" id="levelChip">1 / 3</span>
+  </div>
+
+  <div class="mission">
+    ✦ مهمتك: وجّه شعاع الطاقة من بوابة البداية
+    إلى بلورة النور. اضغط على المرايا لتدويرها.
+  </div>
+
+  <div class="board-wrap">
+    <div class="board-top">
+      <span>⚡ بوابة البداية</span>
+      <span>بلورة النور ◈</span>
+    </div>
+
+    <div id="board" class="board"></div>
+
+    <div id="boardCaption" class="board-caption">
+      أدر المرايا حتى يصل الضوء إلى البلورة.
+    </div>
+  </div>
+
+  <div class="tools">
+    <button class="tool" id="hintBtn">
+      ✦ تلميح
+      <small>5 بلورات</small>
+    </button>
+
+    <button class="tool" id="resetBtn">
+      ↻ إعادة المحاولة
+    </button>
+  </div>
+
+  <div id="winBox" class="winbox" hidden></div>
+</section>
+
+</main>
+
+<footer>
+  WAMEED © 2026 • عالم من الضوء والغموض
+</footer>
+
+</div>
+
+<script>
+"use strict";
+
+const $ = (id) => document.getElementById(id);
+
+const levels = [
+  {
+    title: "الممر الأول",
+    start: [5, 0],
+    target: [0, 5],
+    reward: 15,
+    mirrors: [
+      {r: 5, c: 3, dir: "\\"},
+      {r: 2, c: 3, dir: "\\"},
+      {r: 2, c: 5, dir: "\\"}
+    ]
+  },
+  {
+    title: "بوابة الأسرار",
+    start: [5, 0],
+    target: [0, 5],
+    reward: 20,
+    mirrors: [
+      {r: 5, c: 2, dir: "\\"},
+      {r: 1, c: 2, dir: "\\"},
+      {r: 1, c: 5, dir: "\\"}
+    ]
+  },
+  {
+    title: "قلب المدينة",
+    start: [5, 0],
+    target: [0, 4],
+    reward: 30,
+    mirrors: [
+      {r: 5, c: 1, dir: "\\"},
+      {r: 3, c: 1, dir: "\\"},
+      {r: 3, c: 4, dir: "\\"}
+    ]
+  }
+];
+
+const savedCrystals = localStorage.getItem("wameed_crystals");
+const savedUnlocked = localStorage.getItem("wameed_unlocked");
+const savedStars = localStorage.getItem("wameed_stars");
+
+let crystals = savedCrystals === null ? 120 : Number(savedCrystals);
+let unlocked = savedUnlocked === null ? 0 : Number(savedUnlocked);
+let stars = savedStars === null ? 0 : Number(savedStars);
+
+let currentLevel = 0;
+let mirrors = [];
+let completed = false;
+let completedLevels = new Set();
+
+function saveProgress() {
+  localStorage.setItem("wameed_crystals", String(crystals));
+  localStorage.setItem("wameed_unlocked", String(unlocked));
+  localStorage.setItem("wameed_stars", String(stars));
+  updateHud();
+}
+
+function updateHud() {
+  $("crystals").textContent = crystals;
+  $("levelStat").textContent = (unlocked + 1) + " / 3";
+  $("starStat").textContent = stars;
+}
+
+function showScreen(name) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+  $(name).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+function openLevel(index) {
+  if (index > unlocked || index < 0 || index >= levels.length) {
+    return;
+  }
+
+  currentLevel = index;
+  const level = levels[index];
+
+  mirrors = level.mirrors.map(m => ({...m}));
+  completed = false;
+
+  $("levelTitle").textContent = level.title;
+  $("levelChip").textContent = (index + 1) + " / 3";
+  $("winBox").hidden = true;
+
+  showScreen("game");
+  renderBoard();
+}
+
+function getMirror(r, c) {
+  return mirrors.find(m => m.r === r && m.c === c);
+}
+
+function getRay() {
+  const level = levels[currentLevel];
+  let [r, c] = level.start;
+
+  // يبدأ الشعاع باتجاه اليمين
+  let dr = 0;
+  let dc = 1;
+
+  const path = [];
+  const visited = new Set();
+
+  for (let i = 0; i < 150; i++) {
+    if (r < 0 || r >= 6 || c < 0 || c >= 6) {
+      break;
+    }
+
+    const key = `${r},${c}`;
+    const state = `${r},${c},${dr},${dc}`;
+
+    if (visited.has(state)) {
+      break;
+    }
+
+    visited.add(state);
+    path.push(key);
+
+    if (r === level.target[0] && c === level.target[1]) {
+      return {path, success: true};
+    }
+
+    const mirror = getMirror(r, c);
+
+    if (mirror) {
+      if (mirror.dir === "/") {
+        const oldDr = dr;
+        dr = -dc;
+        dc = -oldDr;
+      } else {
+        const oldDr = dr;
+        dr = dc;
+        dc = oldDr;
+      }
+    }
+
+    r += dr;
+    c += dc;
+  }
+
+  return {path, success: false};
+}
+
+function renderBoard() {
+  const board = $("board");
+  board.innerHTML = "";
+
+  const level = levels[currentLevel];
+  const ray = getRay();
+
+  for (let r = 0; r < 6; r++) {
+    for (let c = 0; c < 6; c++) {
+      const key = `${r},${c}`;
+      const isStart = r === level.start[0] && c === level.start[1];
+      const isTarget = r === level.target[0] && c === level.target[1];
+      const mirror = getMirror(r, c);
+
+      const tile = document.createElement("button");
+      tile.className = "tile";
+      tile.type = "button";
+
+      if (ray.path.includes(key)) {
+        tile.classList.add("beam");
+      }
+
+      if (isStart) {
+        tile.classList.add("emitter");
+        tile.innerHTML = '<span class="symbol">⚡</span><small>طاقة</small>';
+        tile.disabled = true;
+      } else if (isTarget) {
+        tile.classList.add("target");
+        tile.innerHTML = '<span class="symbol">◈</span><small>الهدف</small>';
+        tile.disabled = true;
+      } else if (mirror) {
+        tile.classList.add("mirror");
+        const symbol = mirror.dir === "/" ? "/" : "\\";
+        tile.innerHTML =
+          `<span class="mirror-symbol">${symbol}</span><small>اضغط للتدوير</small>`;
+
+        tile.setAttribute("aria-label", "تدوير المرآة");
+
+        tile.addEventListener("click", () => {
+          if (completed) return;
+
+          mirror.dir = mirror.dir === "/" ? "\\" : "/";
+          renderBoard();
+          checkWin();
+        });
+      } else {
+        tile.innerHTML = '<span class="symbol" style="color:#405078">·</span>';
+        tile.disabled = true;
+      }
+
+      board.appendChild(tile);
+    }
+  }
+
+  $("boardCaption").textContent = ray.success
+    ? "وصل شعاع الضوء إلى الهدف!"
+    : "أدر المرايا حتى يصل الضوء إلى البلورة.";
+
+  if (ray.success) {
+    finishLevel();
+  }
+}
+
+function checkWin() {
+  if (getRay().success) {
+    finishLevel();
+  }
+}
+
+function finishLevel() {
+  if (completed) return;
+
+  completed = true;
+
+  const level = levels[currentLevel];
+
+  if (!completedLevels.has(currentLevel)) {
+    crystals += level.reward;
+    stars += 3;
+    completedLevels.add(currentLevel);
+  }
+
+  if (currentLevel < levels.length - 1) {
+    unlocked = Math.max(unlocked, currentLevel + 1);
+  }
+
+  saveProgress();
+
+  $("winBox").hidden = false;
+
+  const finalLevel = currentLevel === levels.length - 1;
+
+  $("winBox").innerHTML = `
+    <div style="font-size:45px">🏆</div>
+    <h3>أحسنت! لقد أعدت النور</h3>
+    <p>أتممت ${level.title} بنجاح.</p>
+    <p style="color:#ffe18b;font-size:21px;font-weight:900">
+      +${level.reward} 💎 بلورة طاقة
+    </p>
+    <p>⭐⭐⭐</p>
+    <button class="primary" id="nextBtn">
+      ${finalLevel ? "العودة إلى الرئيسية" : "المرحلة التالية ←"}
+    </button>
+  `;
+
+  $("nextBtn").addEventListener("click", () => {
+    if (finalLevel) {
+      updateWorlds();
+      showScreen("home");
+    } else {
+      openLevel(currentLevel + 1);
+    }
+  });
+
+  $("boardCaption").textContent = "اكتمل اللغز بنجاح!";
+}
+
+function resetLevel() {
+  const level = levels[currentLevel];
+  mirrors = level.mirrors.map(m => ({...m}));
+  completed = false;
+  $("winBox").hidden = true;
+  renderBoard();
+}
+
+function useHint() {
+  if (completed) return;
+
+  const wrong = mirrors.find(m => m.dir !== "/");
+
+  if (!wrong) {
+    checkWin();
+    return;
+  }
+
+  if (crystals < 5) {
+    $("boardCaption").textContent = "تحتاج إلى 5 بلورات لاستخدام التلميح.";
+    return;
+  }
+
+  crystals -= 5;
+  wrong.dir = "/";
+  saveProgress();
+  renderBoard();
+}
+
+function updateWorlds() {
+  const panel = $("worlds");
+  panel.innerHTML = "";
+
+  levels.forEach((level, index) => {
+    const button = document.createElement("button");
+    button.className = "world";
+    button.disabled = index > unlocked;
+
+    const status = index > unlocked ? "🔒 مغلق" : "✦ متاح";
+
+    button.innerHTML = `
+      <span>🌌 ${level.title}</span>
+      <span>${status}</span>
+    `;
+
+    button.addEventListener("click", () => openLevel(index));
+    panel.appendChild(button);
+  });
+
+  updateHud();
+}
+
+$("startBtn").addEventListener("click", () => {
+  openLevel(unlocked);
+});
+
+$("worldBtn").addEventListener("click", () => {
+  const panel = $("worlds");
+  panel.hidden = !panel.hidden;
+  updateWorlds();
+});
+
+$("backBtn").addEventListener("click", () => {
+  updateWorlds();
+  showScreen("home");
+});
+
+$("hintBtn").addEventListener("click", useHint);
+$("resetBtn").addEventListener("click", resetLevel);
+
+updateHud();
+updateWorlds();
+</script>
+</body>
+</html>
